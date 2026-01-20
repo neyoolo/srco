@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My weather app</title>
+    <link rel="stylesheet" href="output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="app.js" defer></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-700 p-6">
+    <div class="max-w-4xl mx-auto">
+        <input 
+            type="text" 
+            class="w-full px-6 py-4 rounded-2xl bg-white/20 backdrop-blur-md text-white placeholder-white/70 text-lg focus:outline-none focus:ring-2 focus:ring-white/50 mb-8" 
+            id="citySearch" 
+            placeholder="Search for a city..." 
+            value="San Francisco">
+
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 mb-6 shadow-2xl">
+            <h2 class="text-4xl font-light mb-2 text-white" id="cityName">San Francisco</h2>
+            <p class="text-white/80 mb-6 text-lg" id="condition">Partly Cloudy</p>
+            
+            <div class="flex items-center mb-8">
+                <div class="text-8xl mr-6">☀️</div>
+                <div>
+                    <div class="text-7xl font-light text-white"><span id="temp">72</span>°</div>
+                    <div class="text-white/70 text-lg">Feels like <span id="feelsLike">70</span>°</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="statsGrid">
+                <div class="bg-white/10 rounded-xl p-4">
+                    <div class="text-white/70 text-sm mb-2">💧 Humidity</div>
+                    <div class="text-2xl font-semibold text-white">65%</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4">
+                    <div class="text-white/70 text-sm mb-2">💨 Wind</div>
+                    <div class="text-2xl font-semibold text-white">12 mph</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4">
+                    <div class="text-white/70 text-sm mb-2">👁️ Visibility</div>
+                    <div class="text-2xl font-semibold text-white">10 mi</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4">
+                    <div class="text-white/70 text-sm mb-2">🌡️ Pressure</div>
+                    <div class="text-2xl font-semibold text-white">1013 mb</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 mb-6 shadow-2xl">
+            <h3 class="text-white text-xl font-semibold mb-4">Today's Forecast</h3>
+            <div class="flex gap-4 overflow-x-auto pb-2" id="hourlyForecast">
+                <div class="bg-white/10 rounded-xl p-4 min-w-[100px] text-center">
+                    <div class="text-white/80 text-sm mb-2">12 PM</div>
+                    <div class="text-4xl my-2">☀️</div>
+                    <div class="text-white text-xl font-semibold">72°</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 min-w-[100px] text-center">
+                    <div class="text-white/80 text-sm mb-2">1 PM</div>
+                    <div class="text-4xl my-2">☀️</div>
+                    <div class="text-white text-xl font-semibold">73°</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 min-w-[100px] text-center">
+                    <div class="text-white/80 text-sm mb-2">2 PM</div>
+                    <div class="text-4xl my-2">☁️</div>
+                    <div class="text-white text-xl font-semibold">74°</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 min-w-[100px] text-center">
+                    <div class="text-white/80 text-sm mb-2">3 PM</div>
+                    <div class="text-4xl my-2">☁️</div>
+                    <div class="text-white text-xl font-semibold">73°</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 min-w-[100px] text-center">
+                    <div class="text-white/80 text-sm mb-2">4 PM</div>
+                    <div class="text-4xl my-2">🌧️</div>
+                    <div class="text-white text-xl font-semibold">71°</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 shadow-2xl">
+            <h3 class="text-white text-xl font-semibold mb-4">5-Day Forecast</h3>
+            <div class="flex flex-col gap-3" id="weeklyForecast">
+                <div class="flex items-center justify-between bg-white/10 rounded-xl p-4">
+                    <div class="text-white font-medium w-20">Monday</div>
+                    <div class="flex items-center gap-4 flex-1 justify-center">
+                        <div class="text-4xl">☀️</div>
+                    </div>
+                    <div class="flex gap-4 text-white">
+                        <span class="font-semibold">75°</span>
+                        <span class="text-white/60">62°</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl p-4">
+                    <div class="text-white font-medium w-20">Tuesday</div>
+                    <div class="flex items-center gap-4 flex-1 justify-center">
+                        <div class="text-4xl">☁️</div>
+                    </div>
+                    <div class="flex gap-4 text-white">
+                        <span class="font-semibold">73°</span>
+                        <span class="text-white/60">60°</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl p-4">
+                    <div class="text-white font-medium w-20">Wednesday</div>
+                    <div class="flex items-center gap-4 flex-1 justify-center">
+                        <div class="text-4xl">🌧️</div>
+                    </div>
+                    <div class="flex gap-4 text-white">
+                        <span class="font-semibold">68°</span>
+                        <span class="text-white/60">58°</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl p-4">
+                    <div class="text-white font-medium w-20">Thursday</div>
+                    <div class="flex items-center gap-4 flex-1 justify-center">
+                        <div class="text-4xl">☁️</div>
+                    </div>
+                    <div class="flex gap-4 text-white">
+                        <span class="font-semibold">70°</span>
+                        <span class="text-white/60">59°</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl p-4">
+                    <div class="text-white font-medium w-20">Friday</div>
+                    <div class="flex items-center gap-4 flex-1 justify-center">
+                        <div class="text-4xl">☀️</div>
+                    </div>
+                    <div class="flex gap-4 text-white">
+                        <span class="font-semibold">74°</span>
+                        <span class="text-white/60">61°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
